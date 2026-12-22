@@ -1,6 +1,6 @@
 name: 'Step Guide Studio - Validate & Export Guides'
 author: 'Slate & Pulse'
-description: 'Validate .stepguide files, destructively bake PNG PII redactions, and export offline single-file interactive HTML or Markdown guides.'
+description: 'Validate .stepguide files, bake PNG PII redactions, and export offline interactive HTML or Markdown guides.'
 
 branding:
   icon: 'book-open'
