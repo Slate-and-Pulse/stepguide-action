@@ -1,0 +1,71 @@
+name: 'Step Guide Studio - Validate & Export Guides'
+author: 'Slate & Pulse'
+description: 'Validate .stepguide files, destructively bake PNG PII redactions, and export offline single-file interactive HTML or Markdown guides.'
+
+branding:
+  icon: 'book-open'
+  color: 'blue'
+
+inputs:
+  guides:
+    description: 'Glob pattern, directory, or newline/comma-separated paths to .stepguide files (default: **/*.stepguide)'
+    required: false
+    default: '**/*.stepguide'
+  out-dir:
+    description: 'Output directory for exported HTML and/or Markdown walkthroughs'
+    required: false
+    default: 'dist/guides'
+  format:
+    description: 'Export format: html, markdown, both, or none (validate only)'
+    required: false
+    default: 'html'
+  mode:
+    description: 'Default viewer mode for HTML exports: tour or guide'
+    required: false
+    default: 'tour'
+  bake:
+    description: 'Destructively bake PNG redaction regions into image pixels before exporting (true/false)'
+    required: false
+    default: 'true'
+  lint:
+    description: 'Run blind-agent quality lint checks alongside Schema v1 validation (true/false)'
+    required: false
+    default: 'true'
+  fail-on-lint-warnings:
+    description: 'Fail the workflow if quality lint warnings are found (true/false)'
+    required: false
+    default: 'false'
+  version:
+    description: 'Version of the step-guide-studio npm CLI to run (e.g. latest or 0.9.2)'
+    required: false
+    default: 'latest'
+  working-directory:
+    description: 'Working directory to resolve guide paths and out-dir from'
+    required: false
+    default: '.'
+
+outputs:
+  guides-count:
+    description: 'Total number of .stepguide files validated and processed'
+    value: ${{ steps.run-stepguide.outputs.guides-count }}
+  out-dir:
+    description: 'Resolved output directory for exported walkthroughs'
+    value: ${{ steps.run-stepguide.outputs.out-dir }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Validate & Export Step Guides
+      id: run-stepguide
+      shell: bash
+      env:
+        INPUT_GUIDES: ${{ inputs.guides }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_BAKE: ${{ inputs.bake }}
+        INPUT_LINT: ${{ inputs.lint }}
+        INPUT_FAIL_ON_LINT_WARNINGS: ${{ inputs.fail-on-lint-warnings }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+      run: node "${{ github.action_path }}/run.mjs"
